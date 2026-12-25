@@ -78,6 +78,8 @@ docs/SIGNPATH.md          申请 SignPath 免费签名的说明与清单
 
 本项目采用 [MIT License](LICENSE)。第三方组件和素材的权利归各自作者所有，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-## 申请免费代码签名
+## Code signing policy（代码签名策略）
 
-开源项目可以申请 SignPath Foundation 的免费代码签名，用于消除 Windows 智能应用控制 / 未知发布者拦截。申请条件和步骤见 [docs/SIGNPATH.md](docs/SIGNPATH.md)。
+**Free code signing provided by SignPath.io, certificate by SignPath Foundation.**
+
+开源项目使用 SignPath Foundation 的免费代码签名，用于消除 Windows 智能应用控制 / 未知发布者拦截。团队角色、签名对象和构建来源见 [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md)，隐私说明见 [PRIVACY.md](PRIVACY.md)，申请条件和步骤见 [docs/SIGNPATH.md](docs/SIGNPATH.md)。
