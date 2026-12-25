@@ -51,7 +51,7 @@ dist/output/              前端页面与静态资源
   assets/                 默认头像、背景图等
   stickers-data.js        贴纸数据占位（见下方“资源说明”）
   preset-avatars.js       预设头像占位（见下方“资源说明”）
-music-server/             酷狗概念版接口适配层源码（不含 node_modules）
+music-server/             自行编写的酷狗概念版接口适配层源码（不含 node_modules）
   util/                   请求、签名、配置等
   module/                 各接口模块
 build/icon.ico            安装包与窗口图标

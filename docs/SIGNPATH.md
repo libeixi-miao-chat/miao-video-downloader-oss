@@ -12,10 +12,10 @@
 - [x] 代码公开在公共仓库：<https://gitee.com/li-beixi/miao-video-downloader>（已公开推送）。
 - [x] 项目持续维护、已经发布过可安装版本。
 - [x] 有公开的下载页或发布说明（可在仓库 Releases / Gitee 发布页放说明和最新安装包）。
-- [x] 签名包内不能包含闭源/专有组件：`dist/output/lib/tencent-chat.js` 与 `tim-upload-plugin.js` 已核对为 npm 官方包 `@tencentcloud/chat@3.6.7`、`tim-upload-plugin@1.4.3` 的原文件，采用 ISC 开源许可证，许可证全文已放入 `licenses/ISC-TencentCloud-IM.txt`；仍需确认 `music-server/` 代码来源与许可证。
-- [ ] 确认公开仓库不包含第三方版权表情包、QQ 黄脸、预设头像或未授权图片（本仓库已用占位文件排除）。
-- [ ] 公开仓库内不能包含任何密钥、登录码、服务器配置或个人数据（本仓库已清理）。
-- [ ] 在项目主页写明代码签名策略（可参考 SignPath 文档的 Code Signing Policy 模板）。
+- [x] 签名包内不能包含闭源/专有组件：`dist/output/lib/tencent-chat.js` 与 `tim-upload-plugin.js` 已核对为 npm 官方包 `@tencentcloud/chat@3.6.7`、`tim-upload-plugin@1.4.3` 的原文件，采用 ISC 开源许可证，许可证全文已放入 `licenses/ISC-TencentCloud-IM.txt`；`music-server/` 为本项目自行编写的酷狗接口适配代码，无第三方代码和额外许可要求。
+- [x] 确认公开仓库不包含第三方版权表情包、QQ 黄脸、预设头像或未授权图片（本仓库已用占位文件排除）。
+- [x] 公开仓库内不能包含任何密钥、登录码、服务器配置或个人数据（本仓库已清理）。
+- [x] 在项目主页写明代码签名策略（见 `CODE_SIGNING_POLICY.md`）。
 
 ## 需要补充的仓库文件（申请前）
 
@@ -24,7 +24,7 @@
 3. `CODE_SIGNING_POLICY.md`：说明发布版本由 SignPath Foundation 免费签名、构建来源及问题反馈方式。
 4. 处理第三方 SDK 许可：
    - 已完成：腾讯云 Chat Web SDK 与上传插件均为 ISC 开源许可证，来源为 npm 官方包，已补充 `licenses/ISC-TencentCloud-IM.txt` 并在 `THIRD_PARTY_NOTICES.md` 中声明。
-5. 如 `music-server/` 含第三方代码，补充原始项目地址与许可证，或替换为自行编写的实现。
+5. 已完成：`music-server/` 为本项目自行编写的酷狗接口适配代码，未复制第三方开源项目代码，无额外第三方许可。
 
 ## 申请流程
 
