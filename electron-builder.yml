@@ -1,0 +1,34 @@
+appId: com.li-beixi.miaodownloader
+productName: 视频下载喵喵酱
+copyright: Copyright © 2026 li-beixi
+directories:
+  output: release
+  buildResources: build
+files:
+  - main.cjs
+  - preload.cjs
+  - music.cjs
+  - package.json
+  - dist/output/**/*
+  - music-server/util/**/*
+  - music-server/module/**/*
+  - "!**/*.bak"
+  - "!**/.env*"
+asar: true
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: "视频下载喵喵酱-电脑版安装程序.${ext}"
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 视频下载喵喵酱
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  language: "2052"

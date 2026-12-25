@@ -1,0 +1,15 @@
+node_modules/
+release/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+signing/
+music-server/node_modules/

@@ -1,0 +1,290 @@
+/* 戳一戳 12+ 超载暴雨与反噬 —— 电脑端 / Android WebView 共用样式 */
+.poke-battle-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity .45s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.poke-battle-layer.on { opacity: 1; }
+.poke-battle-layer, .poke-battle-layer * { box-sizing: border-box; }
+
+.pb-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+  background: linear-gradient(180deg, rgba(6, 18, 40, .8) 0%, rgba(16, 38, 74, .66) 24%, rgba(28, 58, 100, .54) 50%, rgba(34, 68, 116, .45) 78%, rgba(36, 72, 120, .4) 100%);
+}
+.poke-battle-layer.on .pb-sky { opacity: 1; }
+
+.pb-clouds {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -60px;
+  height: 180px;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.poke-battle-layer.on .pb-clouds { opacity: .9; }
+.pb-clouds i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(4px);
+  background: radial-gradient(circle at 45% 45%, rgba(28, 46, 78, .62), rgba(28, 46, 78, 0) 70%);
+  animation: pbCloudDrift 5.5s ease-in-out infinite alternate;
+}
+.pb-clouds i:nth-child(1) { left: -2%; top: 12px; width: 300px; height: 130px; }
+.pb-clouds i:nth-child(2) { left: 28%; top: -8px; width: 360px; height: 150px; animation-delay: -2.2s; }
+.pb-clouds i:nth-child(3) { right: -4%; top: 18px; width: 320px; height: 130px; animation-delay: -3.8s; }
+@keyframes pbCloudDrift { from { transform: translateX(-18px) scale(1); } to { transform: translateX(20px) scale(1.04); } }
+
+.pb-banner {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  z-index: 6;
+  transform: translate(-50%, -26px);
+  padding: 7px 15px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: rgba(26, 52, 96, .86);
+  color: #eaf4ff;
+  font-size: 12px;
+  font-weight: 900;
+  border: 1px solid rgba(170, 215, 255, .35);
+  box-shadow: 0 8px 22px rgba(18, 48, 100, .28);
+  opacity: 0;
+  transition: transform .45s cubic-bezier(.2, 1.3, .4, 1), opacity .35s ease;
+}
+.poke-battle-layer.on .pb-banner { opacity: 1; transform: translate(-50%, 0); }
+
+.pb-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pb-water {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: 0;
+  height: 140px;
+  z-index: 4;
+  overflow: hidden;
+  transform: translateY(112%);
+  transition: transform 4.6s cubic-bezier(.25, .12, .25, 1);
+  background: linear-gradient(180deg, rgba(104, 172, 244, .38) 0%, rgba(46, 116, 210, .46) 32%, rgba(14, 62, 148, .6) 100%);
+  box-shadow: inset 0 18px 34px rgba(226, 245, 255, .26), inset 0 -32px 44px rgba(4, 30, 86, .3), 0 -12px 40px rgba(40, 110, 220, .2);
+  -webkit-backdrop-filter: blur(2.4px) saturate(1.08);
+  backdrop-filter: blur(2.4px) saturate(1.08);
+}
+.poke-battle-layer.water .pb-water { transform: translateY(0); }
+.poke-battle-layer:not(.on) .pb-water { transition-duration: .55s; }
+.pb-wave {
+  position: absolute;
+  left: -18%;
+  top: -14px;
+  width: 136%;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 70%, rgba(175, 223, 255, .85), rgba(175, 223, 255, 0) 72%);
+  animation: pbWaterWave 2.4s ease-in-out infinite alternate;
+}
+.pb-water::before {
+  content: "";
+  position: absolute;
+  left: 22%;
+  top: -8px;
+  width: 52%;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(198, 232, 255, .42);
+  animation: pbWaterWave 1.9s ease-in-out infinite alternate-reverse;
+}
+.pb-water::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 58px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(210, 238, 255, .5), transparent);
+  animation: pbWaterShine 2.8s ease-in-out infinite alternate;
+}
+@keyframes pbWaterWave { from { transform: translateX(-3%) scaleY(1); } to { transform: translateX(3%) scaleY(1.22); } }
+@keyframes pbWaterShine { from { opacity: .25; transform: translateY(0); } to { opacity: .7; transform: translateY(6px); } }
+
+.pb-ripples { position: absolute; left: 0; right: 0; top: 0; height: 22px; z-index: 3; pointer-events: none; }
+.pb-ripple {
+  position: absolute;
+  width: 26px;
+  height: 8px;
+  margin-left: -13px;
+  border-radius: 50%;
+  border: 1.3px solid rgba(225, 246, 255, .85);
+  box-shadow: 0 0 7px rgba(185, 228, 255, .35);
+  opacity: 0;
+  animation: pbRippleOut 1.55s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes pbRippleOut {
+  0% { opacity: 0; transform: scale(.3); }
+  18% { opacity: .95; }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+
+/* 被攻击方：固定三个位置的挑衅气泡，可连发 */
+.pb-taunts {
+  position: absolute;
+  inset: 0;
+  z-index: 31;
+  pointer-events: none;
+  overflow: hidden;
+}
+.pb-taunt-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: pointer;
+  border: 1px solid rgba(214, 240, 255, .72);
+  border-radius: 16px 16px 16px 5px;
+  background: rgba(242, 250, 255, .94);
+  color: #1e3a63;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+  padding: 8px 13px;
+  max-width: 58vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 7px 18px rgba(2, 18, 48, .35), inset 0 1px 0 rgba(255, 255, 255, .95);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: pbTauntPop .36s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+.pb-taunt-chip[data-slot="0"] { left: 6%; top: 23%; }
+.pb-taunt-chip[data-slot="1"] { right: 6%; top: 44%; }
+.pb-taunt-chip[data-slot="2"] { left: 9%; bottom: 27%; }
+.pb-taunt-chip:hover { background: #fff; filter: brightness(1.03); }
+.pb-taunt-chip:active { filter: brightness(.92); }
+.pb-taunt-chip.pop { animation: pbTauntPop .32s cubic-bezier(.2, 1.5, .4, 1) both; }
+@keyframes pbTauntPop { from { opacity: 0; transform: scale(.6) rotate(-4deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+
+/* 对面屏幕收到挑衅：每次都在同一个位置弹出 */
+.poke-battle-layer.remote-taunt-on { opacity: 1; }
+.pb-remote-taunt {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  z-index: 36;
+  pointer-events: none;
+  max-width: 76vw;
+  padding: 9px 15px;
+  border: 1px solid rgba(214, 240, 255, .78);
+  border-radius: 16px 16px 16px 5px;
+  background: rgba(242, 250, 255, .96);
+  color: #1e3a63;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 9px 24px rgba(2, 18, 48, .4), inset 0 1px 0 rgba(255, 255, 255, .95);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translate(-50%, -6px) scale(.82);
+  transition: opacity .18s ease, transform .26s cubic-bezier(.2, 1.5, .4, 1);
+}
+.pb-remote-taunt.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+.pb-chain {
+  position: absolute;
+  left: 50%;
+  top: 54px;
+  z-index: 33;
+  pointer-events: none;
+  transform: translate(-50%, -8px) scale(.9);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 243, 204, .97);
+  color: #8a5700;
+  font-size: 12px;
+  font-weight: 900;
+  border: 1px solid rgba(255, 182, 64, .6);
+  box-shadow: 0 6px 16px rgba(6, 24, 60, .3);
+  opacity: 0;
+  transition: opacity .16s ease, transform .22s cubic-bezier(.2, 1.4, .4, 1);
+}
+.pb-chain.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+/* 一次点击回戳：触发反噬 */
+.pb-counter {
+  position: absolute;
+  top: 58px;
+  right: 14px;
+  z-index: 34;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px 7px 8px;
+  border-radius: 15px;
+  border: 1px solid rgba(198, 228, 255, .58);
+  background: rgba(22, 48, 92, .86);
+  color: #eef7ff;
+  box-shadow: 0 8px 20px rgba(2, 14, 40, .4), inset 0 1px 0 rgba(255, 255, 255, .18);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(-8px) scale(.94);
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s cubic-bezier(.2, 1.3, .4, 1), background .15s;
+}
+.pb-counter.show { opacity: 1; transform: none; pointer-events: auto; }
+.pb-counter:hover { background: rgba(36, 76, 136, .94); }
+.pb-counter:active { transform: scale(.96); }
+.pb-counter.hit { border-color: rgba(255, 210, 120, .85); background: rgba(42, 88, 156, .96); }
+.pb-counter-ico {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(124, 194, 255, .24);
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+}
+.pb-counter-txt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; text-align: left; }
+.pb-counter-txt b { font-size: 12px; font-weight: 900; letter-spacing: .05em; }
+.pb-counter-txt small { font-size: 10px; color: #b9dcff; font-weight: 800; margin-top: 2px; }
+
+@media (max-width: 520px) {
+  .pb-taunt-chip[data-slot="0"] { left: 5%; top: 24%; }
+  .pb-taunt-chip[data-slot="1"] { right: 5%; top: 43%; }
+  .pb-taunt-chip[data-slot="2"] { left: 8%; bottom: 28%; }
+  .pb-counter { top: 54px; right: 10px; }
+  .pb-chain { top: 52px; }
+}

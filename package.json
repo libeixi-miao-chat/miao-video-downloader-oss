@@ -1,0 +1,27 @@
+{
+  "name": "miao-video-downloader",
+  "version": "1.0.0",
+  "description": "视频下载喵喵酱电脑版客户端（Electron）",
+  "main": "main.cjs",
+  "author": "li-beixi",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:dir": "electron-builder --win dir --x64",
+    "build": "electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "axios": "^1.20.0",
+    "big-integer": "^1.6.52",
+    "crypto-js": "^4.2.0",
+    "form-data": "^4.0.6",
+    "node-forge": "^1.4.0",
+    "pako": "^2.2.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "44.4.3",
+    "electron-builder": "26.18.0"
+  }
+}
