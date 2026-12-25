@@ -9,10 +9,10 @@
 根据 SignPath Foundation 条款（提交前请以官网最新条款为准）：
 
 - [x] 使用 OSI 认可的开源许可证（本仓库默认 MIT，见 `LICENSE`）。
-- [x] 代码公开在公共仓库（待上传到 Gitee / GitHub）。
+- [x] 代码公开在公共仓库：<https://gitee.com/li-beixi/miao-video-downloader>（已公开推送）。
 - [x] 项目持续维护、已经发布过可安装版本。
 - [x] 有公开的下载页或发布说明（可在仓库 Releases / Gitee 发布页放说明和最新安装包）。
-- [ ] 签名包内不能包含闭源/专有组件（需处理 `dist/output/lib/tencent-chat.js`、`tim-upload-plugin.js` 的 SDK 许可问题，以及确认 `music-server/` 代码来源与许可证）。
+- [x] 签名包内不能包含闭源/专有组件：`dist/output/lib/tencent-chat.js` 与 `tim-upload-plugin.js` 已核对为 npm 官方包 `@tencentcloud/chat@3.6.7`、`tim-upload-plugin@1.4.3` 的原文件，采用 ISC 开源许可证，许可证全文已放入 `licenses/ISC-TencentCloud-IM.txt`；仍需确认 `music-server/` 代码来源与许可证。
 - [ ] 确认公开仓库不包含第三方版权表情包、QQ 黄脸、预设头像或未授权图片（本仓库已用占位文件排除）。
 - [ ] 公开仓库内不能包含任何密钥、登录码、服务器配置或个人数据（本仓库已清理）。
 - [ ] 在项目主页写明代码签名策略（可参考 SignPath 文档的 Code Signing Policy 模板）。
@@ -23,13 +23,12 @@
 2. 已发布安装包与下载页说明（可以先用当前未签名安装包做“已发布版本”证明）。
 3. `CODE_SIGNING_POLICY.md`：说明发布版本由 SignPath Foundation 免费签名、构建来源及问题反馈方式。
 4. 处理第三方 SDK 许可：
-   - 方案 A：确认腾讯云 IM Web SDK 的许可满足 SignPath 要求，并在 `THIRD_PARTY_NOTICES.md` 中保留完整声明；
-   - 方案 B：将 `tencent-chat.js`、`tim-upload-plugin.js` 改为构建时从官方渠道获取，或改为不随源码分发的依赖。
+   - 已完成：腾讯云 Chat Web SDK 与上传插件均为 ISC 开源许可证，来源为 npm 官方包，已补充 `licenses/ISC-TencentCloud-IM.txt` 并在 `THIRD_PARTY_NOTICES.md` 中声明。
 5. 如 `music-server/` 含第三方代码，补充原始项目地址与许可证，或替换为自行编写的实现。
 
 ## 申请流程
 
-1. 将本目录初始化为公共仓库并推送（不要提交 `node_modules/`、`release/`、证书或任何密钥）。
+1. 已将本目录初始化为公共仓库并推送：<https://gitee.com/li-beixi/miao-video-downloader>（不提交 `node_modules/`、`release/`、证书或任何密钥）。
 2. 在仓库创建 Release，上传当前未签名安装包和安装说明。
 3. 到 `https://signpath.org/` 填写申请表，提交：
    - 仓库地址；

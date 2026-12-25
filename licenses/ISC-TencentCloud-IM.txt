@@ -1,0 +1,22 @@
+ISC License
+
+Copyright (c) 2026, Tencent Cloud Terminal R&D Center
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+--- 对应组件 ---
+@tencentcloud/chat@3.6.7（dist/output/lib/tencent-chat.js）
+tim-upload-plugin@1.4.3（dist/output/lib/tim-upload-plugin.js）
+npm 包声明许可证：ISC（OSI 认可的开源许可证）
+https://www.npmjs.com/package/@tencentcloud/chat
+https://www.npmjs.com/package/tim-upload-plugin
